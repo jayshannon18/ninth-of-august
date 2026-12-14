@@ -8,6 +8,35 @@ import { featured, collections } from './portfolio';
 
 const count = n => String(n).padStart(2, '0');
 
+function YouTubePlayer({ item, autoplay = false }) {
+  return <iframe className="music-player"
+    title={item.name + ' — ' + item.title + ' (music video)'}
+    src={'https://www.youtube-nocookie.com/embed/' + item.youtubeId + '?playsinline=1&rel=0' + (autoplay ? '&autoplay=1' : '')}
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen
+    loading={autoplay ? 'eager' : 'lazy'} referrerPolicy="strict-origin-when-cross-origin"/>;
+}
+
+function YouTubeLink({ item }) {
+  return <a className="text-link" href={'https://www.youtube.com/watch?v=' + item.youtubeId}
+    target="_blank" rel="noreferrer" aria-label={'Watch ' + item.name + ' — ' + item.title + ' on YouTube'}>
+    Watch on YouTube <Arrow/>
+  </a>;
+}
+
+export function MusicVideos({ items }) {
+  return <div className="music-list">
+    {items.map(item => <article key={item.id} className="music-project">
+      <YouTubePlayer item={item}/>
+      <div>
+        <div className="eyebrow">{item.type}</div>
+        <h2>{item.name}</h2>
+        <p className="project-subtitle">{item.title}</p>
+        <YouTubeLink item={item}/>
+      </div>
+    </article>)}
+  </div>;
+}
+
 function Viewer({ items, start, close }) {
   const [index, setIndex] = useState(start);
   const [failed, setFailed] = useState(false);
@@ -36,7 +65,8 @@ function Viewer({ items, start, close }) {
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" strokeWidth="1.6"><path d="m3 3 14 14M3 17 17 3"/></svg>
       </button>
       <div className={item.wide ? "screen wide" : "screen"}>
-        {item.src && !failed ? <video key={item.id} controls autoPlay playsInline poster={item.poster} src={item.src}
+        {item.youtubeId ? <YouTubePlayer key={item.id} item={item} autoplay/> :
+          item.src && !failed ? <video key={item.id} controls autoPlay playsInline poster={item.poster} src={item.src}
           aria-label={item.name + ' — ' + item.title} onError={() => setFailed(true)} /> :
           failed ? <p>Playback unavailable. <a className="text-link" href={item.reel || item.src} target="_blank" rel="noreferrer">Open film <Arrow/></a></p> :
           <img src={item.poster} alt={item.alt}/>}
@@ -48,6 +78,7 @@ function Viewer({ items, start, close }) {
         {item.story && <p>{item.story}</p>}
         {item.time && <p className="format">{item.wide ? 'Widescreen film · 16:9' : 'Vertical film · 9:16'}</p>}
         {item.reel && <a className="text-link" target="_blank" rel="noreferrer" href={item.reel}>View on Instagram <Arrow/></a>}
+        {item.youtubeId && <YouTubeLink item={item}/>}
         {item.id === 'african-kitchen' && <Link className="text-link" href="/work/food-beverage" onClick={close}>See the food gallery <Arrow/></Link>}
         <Link className="button" href={bookLink(service)} onClick={close}>Plan a similar shoot <Arrow/></Link>
         {items.length > 1 && <div className="viewer-nav">
@@ -97,11 +128,11 @@ export function Gallery({ items, compact = false }) {
   const [index, setIndex] = useState(null);
   return <>
     <div className={'gallery' + (compact ? ' gallery-small' : '')}>
-      {items.map((item, i) => <button key={item.id} className="tile" onClick={() => setIndex(i)}
-        aria-label={(item.src?'Play ':'View ') + item.name + ' — ' + item.title}>
+      {items.map((item, i) => <button key={item.id} className={item.youtubeId ? 'tile music-tile' : 'tile'} onClick={() => setIndex(i)}
+        aria-label={(item.src || item.youtubeId ? 'Play ' : 'View ') + item.name + ' — ' + item.title}>
         <span className={'poster poster-' + item.id}>
           <Picture src={item.poster} alt={item.alt || item.title} priority={!compact && i === 0}/>
-          {item.src && <span className="circle play"><Play/></span>}
+          {(item.src || item.youtubeId) && <span className="circle play"><Play/></span>}
           {item.time && <span className="eyebrow runtime">{item.time}</span>}
         </span>
         {!compact && <span className="tile-caption">

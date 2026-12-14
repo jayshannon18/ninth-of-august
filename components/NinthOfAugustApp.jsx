@@ -23,7 +23,7 @@ export default function Home() {
       <div className="wrap band">
         <div className="split lead">
           <div><div className="eyebrow dot">Restaurant photography &amp; film</div><h2>M&amp;M <em>African Kitchen</em></h2></div>
-          <div><p>One kitchen, two perspectives. The film follows the cooks through prep and service. For the menu, we photographed each plate against a dark tabletop so the colors stand out.</p>
+          <div><p>Our film follows a night at M&amp;M, from the first chop in the kitchen to friends gathering over wings, cocktails and a game of dominoes. For the menu, we photographed each plate against a dark tabletop so the colors stand out.</p>
             <Link className="text-link" href="/work/food-beverage">Explore food &amp; beverage <Arrow/></Link></div>
         </div>
         <Gallery items={table} compact/>

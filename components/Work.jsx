@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Gallery } from './Gallery';
+import { Gallery, MusicVideos } from './Gallery';
 import { CallToAction } from './Studio';
 import { collections, projects, diningHighlights } from './portfolio';
 import { bookLink } from './catalog';
@@ -20,7 +20,7 @@ export default function Work({ category }) {
         {Object.entries(collections).map(([key, info]) =>
           <Link key={key} href={'/work/' + key} aria-current={category === key ? 'page' : undefined}>{info.title}</Link>)}
       </nav>
-      <Gallery items={items}/>
+      {category === 'music-videos' ? <MusicVideos items={items}/> : <Gallery items={items}/>}
     </section>
     <CallToAction href={data ? bookLink(data.service) : '/book'}/>
   </>;

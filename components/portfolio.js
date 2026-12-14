@@ -22,9 +22,9 @@ const photo = (id, name, title, alt, tags) => ({
 export const strawberry = clip('strawberry-vanilla', 'OLIPOP', 'Strawberry Vanilla', '0:12', [film, food],
   'We used a hot pink backdrop, fresh strawberries and a close-up pour to put the flavor on screen. The final overhead shot brings the can back into focus.',
   { alt: 'A red OLIPOP Strawberry Vanilla can nestled in strawberries and crushed ice', reel: 'https://www.instagram.com/9thofaugust9/reel/Dg0vrxORBxc/' });
-export const kitchen = clip('african-kitchen', 'M&M African Kitchen', 'From prep to plate', '0:38', [food],
-  'We followed the kitchen from the first chop to the finished plates. A widescreen restaurant film shows the full menu, while a separate vertical cut follows one red snapper. Overhead stills tie the dishes together.',
-  { wide: true, alt: 'A close-up of a finished dish at M&M African Kitchen' });
+export const kitchen = clip('african-kitchen', 'M&M African Kitchen', 'Game night in Frisco', '0:47', [food],
+  'We opened on peppers hitting the cutting board and followed dinner out to the tables. Between bites, the DJ takes over and the dominoes come out.',
+  { wide: true, alt: 'A hand garnishes a red cocktail at a table full of diners at M&M' });
 const fragrance = clip('kayali', 'KAYALI', 'Yum Vanilla Cupcake', '0:15', [film],
   'How do you film a scent? We paired a vanilla fragrance with a frosted cupcake, shifting from soft light on the bottle to bright sprinkles in motion.',
   { alt: 'A vanilla perfume bottle nestled in white petals' });
@@ -34,14 +34,13 @@ const crunch = clip('funyuns', 'Funyuns', 'Mini rings, big crunch', '0:12', [fil
 const snapper = clip('red-snapper', 'M&M African Kitchen', 'Red snapper', '0:17', [food],
   'A vertical cut follows one dish from seasoning to the fryer, then into the takeout box. We kept the frame tight enough to see the texture of the skin.',
   { alt: 'Red snapper with rice in a checkered takeout box' });
-const street = clip('tab-pull', 'OLIPOP', 'The tab pull', '0:08', [film, food],
-  'A street scene in natural light. A tight shot of the tab opening gives way to the first sip, with the red can framed against a black coat.',
-  { wide: true, alt: 'An orange soda can held against a dark jacket' });
-const music = {
-  id: 'music', name: 'Behind the Lens', title: 'Music video', type: 'Music video', tags: ['music-videos'], wide: true,
-  poster: 'https://res.cloudinary.com/dgcjboqtu/video/upload/so_3,w_900,q_auto/v1780434560/cdee_drink_mp4_dtbcgl.jpg',
-  src: 'https://res.cloudinary.com/dgcjboqtu/video/upload/v1780434560/cdee_drink_mp4_dtbcgl.mp4',
-};
+const musicVideo = (youtubeId, name, title) => ({
+  id: 'music-' + youtubeId, name, title, type: 'Music video', tags: ['music-videos'], wide: true,
+  youtubeId, poster: 'https://i.ytimg.com/vi/' + youtubeId + '/maxresdefault.jpg',
+});
+const musicVideos = [
+  musicVideo('opn-5nJ0AvM', 'Cecily Wilborn', 'Showdown'),
+];
 export const cream = clip('cream-soda', 'OLIPOP', 'Cream Soda', '0:14', [film, food],
   'We took the idea of a soft drink literally. White marshmallows bounce off the can against a blue backdrop, then a close-up reveals the droplets on the label.',
   { alt: 'Marshmallows falling around a blue OLIPOP Cream Soda can', reel: 'https://www.instagram.com/9thofaugust9/reel/DgxzcabROj_/' });
@@ -70,10 +69,10 @@ export const table = [rice, citrus, fish];
 // Give restaurant buyers a mix of menu stills and films before the product spots.
 export const diningHighlights = [kitchen, citrus, rice, snapper, fish, strawberry];
 export const projects = [
-  strawberry, cream, crunch, kitchen, fragrance, snapper, street, rice, citrus, fish, bean, bottles, cookies,
+  strawberry, cream, crunch, kitchen, fragrance, snapper, rice, citrus, fish, bean, bottles, cookies,
   menu('bowl', 'Kitchen favorites', 'Two dishes served in wooden bowls'),
   menu('cocktail', 'The drinks menu', 'A red cocktail with a citrus garnish'),
   menu('salad', 'Shrimp salad', 'Shrimp salad with an egg and greens'),
   menu('basket', 'From the fryer', 'A basket of fried fish, shrimp and fries'),
-  ...portraits, ...lifestyle, music,
+  ...portraits, ...lifestyle, ...musicVideos,
 ];

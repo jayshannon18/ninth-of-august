@@ -138,6 +138,13 @@ details[open] summary,summary:hover {color:var(--red)}
 .filters a:hover {border-color:var(--ink)}
 .filters a[aria-current] {background:var(--ink);color:white;border-color:var(--ink)}
 .poster-cream-soda img {object-position:center 83%}
+.music-list {display:grid;gap:clamp(36px,5vw,84px)}
+.music-project {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,70px)}
+.music-project h2 {font-size:clamp(38px,4vw,74px);margin:16px 0 10px}
+.music-project .text-link {font-size:14px}
+.music-player {display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:#0d0c0a}
+.music-project .music-player {border-radius:4px}
+.subpage .music-tile .poster {aspect-ratio:16/9}
 .plans {margin-top:54px}
 .plans article {display:flex;flex-direction:column;align-items:flex-start}
 .plans img {aspect-ratio:1.18;height:auto}
@@ -279,6 +286,9 @@ input[type=checkbox] {width:18px;height:18px;min-height:auto;accent-color:var(--
   .tile-caption .arrow {display:none}
   .filters {margin:24px 0 30px;gap:7px}
   .filters a {padding:8px 13px;font-size:13px}
+  .music-project {grid-template-columns:minmax(0,1fr);gap:20px}
+  .music-project h2 {margin:10px 0 6px}
+  .music-project .project-subtitle {margin-bottom:12px}
   .viewer-inner {display:block}
   .screen {height:58dvh;min-height:240px}
   .screen.wide {height:auto;aspect-ratio:16/9;min-height:0}

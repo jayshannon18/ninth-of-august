@@ -10,7 +10,7 @@ export function Play() {
 }
 
 export function Picture({ src, alt, priority = false, sizes = '(max-width: 700px) 100vw, 32vw', className }) {
-  const small = src.startsWith('/studio/') && !['kayali','red-snapper','tab-pull'].some(key => src.endsWith(key + '.webp'));
+  const small = src.startsWith('/studio/') && !['kayali','red-snapper'].some(key => src.endsWith(key + '.webp'));
   return <img src={src} alt={alt} className={className} srcSet={small ? src.replace('.webp', '-800.webp') + ' 800w, ' + src + ' 1440w' : undefined}
     sizes={small ? sizes : undefined} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} />;
 }

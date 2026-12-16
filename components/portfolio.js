@@ -1,18 +1,26 @@
 export const collections = {
-  'product-films': { title: 'Product films', intro: 'Tabletop commercials and lifestyle spots for food, drink and beauty brands.', service: 'film' },
-  'food-beverage': { title: 'Food & beverage', intro: 'Restaurant films, menu photography and beverage campaigns, from kitchen prep to the first pour.', service: 'restaurant' },
-  'product-photography': { title: 'Product photography', intro: 'Styled stills for online stores, menus and brand campaigns.', service: 'product' },
-  portraits: { title: 'Portraits', intro: 'Studio and location portraits in Dallas–Fort Worth.', service: 'portrait' },
-  lifestyle: { title: 'Lifestyle', intro: 'People, personal style and the places that shape a brand.', service: 'lifestyle' },
-  'music-videos': { title: 'Music videos', intro: 'Artist performance and visual storytelling.', service: 'music' },
+  'product-films': { title: 'Product films', service: 'film' },
+  'food-beverage': { title: 'Food & beverage', service: 'restaurant' },
+  'product-photography': { title: 'Product photography', service: 'product' },
+  portraits: { title: 'Portraits', service: 'portrait' },
+  lifestyle: { title: 'Lifestyle', service: 'lifestyle' },
+  'music-videos': { title: 'Music videos', service: 'music' },
 };
 
 const food = 'food-beverage';
 const film = 'product-films';
 const product = 'product-photography';
 const spec = 'Independent spec film';
+const filmPaths = {
+  'strawberry-vanilla': '/films/olipop-strawberry-vanilla',
+  'cream-soda': '/films/olipop-cream-soda',
+  'funyuns': '/films/funyuns-minis',
+  'kayali': '/films/kayali-yum-vanilla-cupcake',
+  'african-kitchen': '/films/mm-african-kitchen-frisco',
+  'red-snapper': '/films/mm-african-kitchen-red-snapper',
+};
 const clip = (id, name, title, time, tags, story, extra = {}) => ({
-  id, name, title, time, tags, story, src: '/studio/' + id + '.mp4', poster: '/studio/' + id + '.webp',
+  id, name, title, time, tags, story, filmPath: filmPaths[id], src: '/studio/' + id + '.mp4', poster: '/studio/' + id + '.webp',
   type: tags.includes(film) ? spec : 'Restaurant film', ...extra,
 });
 const photo = (id, name, title, alt, tags) => ({

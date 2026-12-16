@@ -359,3 +359,39 @@ input[type=checkbox] {width:18px;height:18px;min-height:auto;accent-color:var(--
   html {scroll-behavior:auto}
   *,*::before,*::after {transition:none!important;animation:none!important}
 }
+
+/* Direct project links and single-film pages */
+.film-tile {min-width:0}
+.film-tile .tile {width:100%}
+.film-link {display:inline-flex;align-items:center;gap:6px;padding:10px 0 4px;
+  color:var(--copy);font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.film-link:hover,.film-back:hover,.film-next a:hover {color:var(--red)}
+.film-link .arrow {width:15px;height:15px}
+.film-page {padding:clamp(25px,3.5vw,68px) 0 var(--band)}
+.film-back {display:inline-flex;align-items:center;gap:10px;margin-bottom:24px}
+.film-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5vw}
+.film-layout video {height:auto;width:min(100%,41svh);margin-inline:auto;background:#161513;
+  border-radius:5px;object-fit:contain;aspect-ratio:9/16}
+.film-layout.film-wide {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:4vw}
+.film-wide video {width:100%;aspect-ratio:16/9}
+.film-copy h1 {font-size:clamp(45px,5.2vw,90px);margin:20px 0 25px;text-wrap:balance;overflow-wrap:anywhere}
+.film-copy h1 em {display:block}
+.film-copy p {max-width:36em}
+.film-copy p+p {margin-top:14px}
+.film-credit {font-size:14px}
+.film-copy .actions,.shoot-notes .actions {margin-top:28px}
+.film-next,.shoot-notes {margin-top:var(--band);border-top:1px solid var(--line);padding-top:38px}
+.film-next {display:flex;align-items:center;justify-content:space-between;gap:20px}
+.film-next a {font:500 clamp(24px,3vw,48px)/1.1 var(--serif);letter-spacing:-.03em}
+.film-next svg {display:inline;vertical-align:middle}
+.shoot-notes h2 {font-size:clamp(40px,4.5vw,76px);text-wrap:balance}
+.shoot-notes p {max-width:39em}
+.shoot-notes p+p {margin-top:16px}
+@media(max-width:760px) {
+  .film-layout,.film-layout.film-wide {grid-template-columns:minmax(0,1fr);gap:30px}
+  .film-layout:not(.film-wide) video {width:min(100%,34svh)}
+  .film-back {margin-bottom:17px}
+  .film-copy h1 {margin:14px 0 20px}
+  .film-next {flex-direction:column;align-items:flex-start}
+  .shoot-notes {padding-top:28px}
+}

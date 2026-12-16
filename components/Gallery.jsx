@@ -77,6 +77,7 @@ function Viewer({ items, start, close }) {
         <p className="project-subtitle">{item.title}</p>
         {item.story && <p>{item.story}</p>}
         {item.time && <p className="format">{item.wide ? 'Widescreen film · 16:9' : 'Vertical film · 9:16'}</p>}
+        {item.filmPath && <Link className="text-link" href={item.filmPath} onClick={close}>Open film page <Arrow/></Link>}
         {item.reel && <a className="text-link" target="_blank" rel="noreferrer" href={item.reel}>View on Instagram <Arrow/></a>}
         {item.youtubeId && <YouTubeLink item={item}/>}
         {item.id === 'african-kitchen' && <Link className="text-link" href="/work/food-beverage" onClick={close}>See the food gallery <Arrow/></Link>}
@@ -100,7 +101,7 @@ export function Hero() {
     <div className="intro">
       <div className="eyebrow dot">Dallas–Fort Worth, Texas</div>
       <h1>Commercial <br/>films <em>&amp;</em><br/><em>photography.</em></h1>
-      <p>We make product films and campaign photography for food, beverage and lifestyle brands.</p>
+      <p>We shoot product videos, restaurant commercials and campaign photography for food, beverage and lifestyle brands.</p>
       <div className="actions">
         <Link href="/book" className="button">Book a Production <Arrow/></Link>
         <a href="#work" className="text-link">Explore work <Arrow direction="down"/></a>
@@ -128,18 +129,27 @@ export function Gallery({ items, compact = false }) {
   const [index, setIndex] = useState(null);
   return <>
     <div className={'gallery' + (compact ? ' gallery-small' : '')}>
-      {items.map((item, i) => <button key={item.id} className={item.youtubeId ? 'tile music-tile' : 'tile'} onClick={() => setIndex(i)}
-        aria-label={(item.src || item.youtubeId ? 'Play ' : 'View ') + item.name + ' — ' + item.title}>
-        <span className={'poster poster-' + item.id}>
-          <Picture src={item.poster} alt={item.alt || item.title} priority={!compact && i === 0}/>
-          {(item.src || item.youtubeId) && <span className="circle play"><Play/></span>}
-          {item.time && <span className="eyebrow runtime">{item.time}</span>}
-        </span>
-        {!compact && <span className="tile-caption">
-          <span><span className="tile-name">{item.name}</span><span className="tile-detail">{item.title} · {item.type}</span></span>
-          <Arrow/>
-        </span>}
-      </button>)}
+      {items.map((item, i) => {
+        const tile = <button key={item.id} className={item.youtubeId ? 'tile music-tile' : 'tile'} onClick={() => setIndex(i)}
+          aria-label={(item.src || item.youtubeId ? 'Play ' : 'View ') + item.name + ' — ' + item.title}>
+          <span className={'poster poster-' + item.id}>
+            <Picture src={item.poster} alt={item.alt || item.title} priority={!compact && i === 0}/>
+            {(item.src || item.youtubeId) && <span className="circle play"><Play/></span>}
+            {item.time && <span className="eyebrow runtime">{item.time}</span>}
+          </span>
+          {!compact && <span className="tile-caption">
+            <span><span className="tile-name">{item.name}</span><span className="tile-detail">{item.title} · {item.type}</span></span>
+            <Arrow/>
+          </span>}
+        </button>;
+        if (compact || !item.filmPath) return tile;
+        return <div key={item.id} className="film-tile">
+          {tile}
+          <Link className="film-link" href={item.filmPath} aria-label={'Film details for ' + item.name + ' — ' + item.title}>
+            Film details <Arrow/>
+          </Link>
+        </div>;
+      })}
     </div>
     {index !== null && <Viewer items={items} start={index} close={() => setIndex(null)}/>}
   </>;

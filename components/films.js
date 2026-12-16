@@ -37,14 +37,7 @@ const details = {
     searchTitle: 'M&M African Kitchen – Frisco Restaurant Film',
     description: 'Watch game night at M&M African Kitchen in Frisco, Texas. A 47-second restaurant commercial follows dinner from the cutting board to the domino table.',
     note: 'We also photographed the menu against a dark tabletop. Together, the stills and the film show guests what to order and what game night here feels like.',
-    next: 'red-snapper',
-  },
-  'red-snapper': {
-    uploadDate: '2026-12-14',
-    searchTitle: 'Red Snapper at M&M African Kitchen – Frisco, TX',
-    description: 'Follow the red snapper from the fryer to the takeout box at M&M African Kitchen in Frisco. A vertical restaurant video filmed by 9th of August.',
-    note: 'A dish feature can run alongside a wider restaurant film. Here, the tighter vertical frame lets a guest see exactly what comes in the box.',
-    next: 'african-kitchen',
+    next: 'strawberry-vanilla',
   },
 };
 

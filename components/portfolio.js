@@ -19,7 +19,6 @@ const filmPaths = {
   'funyuns': '/films/funyuns-minis',
   'kayali': '/films/kayali-yum-vanilla-cupcake',
   'african-kitchen': '/films/mm-african-kitchen-frisco',
-  'red-snapper': '/films/mm-african-kitchen-red-snapper',
 };
 const clip = (id, name, title, time, tags, story, extra = {}) => ({
   id, name, title, time, tags, story, filmPath: filmPaths[id], src: '/studio/' + id + '.mp4', poster: '/studio/' + id + '.webp',
@@ -45,9 +44,6 @@ const fragrance = clip('kayali', 'KAYALI', 'Yum Vanilla Cupcake', '0:15', [film]
 const crunch = clip('funyuns', 'Funyuns', 'Mini rings, big crunch', '0:12', [film, food],
   'We opened on a can surrounded by onion rings, then cut to the snap of a single ring. A bright green set keeps the yellow packaging in view as the rings fall.',
   { alt: 'A yellow can of Funyuns Minis surrounded by crunchy rings' });
-const snapper = clip('red-snapper', 'M&M African Kitchen', 'Red snapper', '0:17', [food],
-  'A vertical cut follows one dish from seasoning to the fryer, then into the takeout box. We kept the frame tight enough to see the texture of the skin.',
-  { alt: 'Red snapper with rice in a checkered takeout box' });
 const musicVideo = (youtubeId, name, title) => ({
   id: 'music-' + youtubeId, name, title, type: 'Music video', tags: ['music-videos'], wide: true,
   youtubeId, poster: 'https://i.ytimg.com/vi/' + youtubeId + '/maxresdefault.jpg',
@@ -81,9 +77,9 @@ export const featured = [strawberry, cream, kitchen, crunch];
 export const selected = [cream, kitchen, fragrance];
 export const table = [rice, citrus, fish];
 // Give restaurant buyers a mix of menu stills and films before the product spots.
-export const diningHighlights = [kitchen, citrus, rice, snapper, fish, strawberry];
+export const diningHighlights = [kitchen, citrus, rice, fish, strawberry];
 export const projects = [
-  strawberry, cream, crunch, kitchen, propertyTour, fragrance, snapper, rice, citrus, fish, bean, bottles, cookies,
+  strawberry, cream, crunch, kitchen, propertyTour, fragrance, rice, citrus, fish, bean, bottles, cookies,
   menu('bowl', 'Kitchen favorites', 'Two dishes served in wooden bowls'),
   menu('cocktail', 'The drinks menu', 'A red cocktail with a citrus garnish'),
   menu('salad', 'Shrimp salad', 'Shrimp salad with an egg and greens'),

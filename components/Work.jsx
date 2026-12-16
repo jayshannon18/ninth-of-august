@@ -13,8 +13,7 @@ export default function Work({ category }) {
   const service = findService({
     'product-films': 'commercial', 'lifestyle': 'brand',
   }[category] || data?.service);
-  const matches = projects.filter(item =>
-    category ? item.tags.includes(category) : item.id !== 'red-snapper');
+  const matches = category ? projects.filter(item => item.tags.includes(category)) : projects;
   const items = category === 'food-beverage'
     ? [...diningHighlights, ...matches.filter(item => !diningHighlights.includes(item))]
     : matches;

@@ -15,7 +15,7 @@ export const pages = {
     intro: 'Menu photography, drink close-ups and restaurant videos shot on location across Dallas–Fort Worth. We schedule around prep and service.',
     heading: 'From the menu to a full dining room',
     body: [
-      'At M&M African Kitchen in Frisco, we photographed the plates against a dark tabletop, followed red snapper from seasoning to takeout and filmed game night in the dining room.',
+      'At M&M African Kitchen in Frisco, we photographed the plates against a dark tabletop and filmed game night in the dining room.',
       'What do you need guests to see? For a menu refresh, send the dish list and ordering platform. For an event or opening, tell us when the kitchen gets moving and when the room fills up.',
     ],
     link: ['/films/mm-african-kitchen-frisco', 'Watch game night in Frisco'],

@@ -48,11 +48,15 @@ const details = {
   },
 };
 
-export const films = projects.filter(item => item.src && Object.hasOwn(details, item.id)).map(item => {
+export function filmData(item) {
   const [minutes, seconds] = item.time.split(':').map(Number);
-  return { ...item, ...details[item.id], slug: item.filmPath.slice('/films/'.length), path: item.filmPath,
-    seconds: minutes * 60 + seconds, nameOnPage: item.name + ' — ' + item.title };
-});
+  return { ...item, path: item.filmPath, seconds: minutes * 60 + seconds,
+    nameOnPage: item.name + ' — ' + item.title };
+}
+
+export const films = projects.filter(item => item.src && Object.hasOwn(details, item.id)).map(item => ({
+  ...filmData(item), ...details[item.id], slug: item.filmPath.slice('/films/'.length),
+}));
 
 export function videoSchema(film) {
   return {

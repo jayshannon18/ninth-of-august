@@ -1,3 +1,5 @@
+import { findService } from './catalog';
+
 export const collections = {
   'product-films': { title: 'Product films', service: 'film' },
   'food-beverage': { title: 'Food & beverage', service: 'restaurant' },
@@ -33,6 +35,10 @@ export const strawberry = clip('strawberry-vanilla', 'OLIPOP', 'Strawberry Vanil
 export const kitchen = clip('african-kitchen', 'M&M African Kitchen', 'Game night in Frisco', '0:47', [food],
   'We opened on peppers hitting the cutting board and followed dinner out to the tables. Between bites, the DJ takes over and the dominoes come out.',
   { wide: true, alt: 'A hand garnishes a red cocktail at a table full of diners at M&M' });
+const propertyTour = clip('property-tour', 'House tour', 'Under the trees', '2:01', [],
+  'We open above the backyard pool and follow the hallway to a stone fireplace. After the kitchen and bedrooms, we head to downtown Grapevine. A few seconds of storefronts and holiday decorations give buyers a glimpse of life beyond the front door.',
+  { type: 'Real estate film', wide: true, service: 'real-estate', filmPath: findService('real-estate').path,
+    uploadDate: '2026-12-16', alt: 'A yellow pitcher on a kitchen island framed by white cabinets and a wooden ceiling' });
 const fragrance = clip('kayali', 'KAYALI', 'Yum Vanilla Cupcake', '0:15', [film],
   'How do you film a scent? We paired a vanilla fragrance with a frosted cupcake, shifting from soft light on the bottle to bright sprinkles in motion.',
   { alt: 'A vanilla perfume bottle nestled in white petals' });
@@ -77,7 +83,7 @@ export const table = [rice, citrus, fish];
 // Give restaurant buyers a mix of menu stills and films before the product spots.
 export const diningHighlights = [kitchen, citrus, rice, snapper, fish, strawberry];
 export const projects = [
-  strawberry, cream, crunch, kitchen, fragrance, snapper, rice, citrus, fish, bean, bottles, cookies,
+  strawberry, cream, crunch, kitchen, propertyTour, fragrance, snapper, rice, citrus, fish, bean, bottles, cookies,
   menu('bowl', 'Kitchen favorites', 'Two dishes served in wooden bowls'),
   menu('cocktail', 'The drinks menu', 'A red cocktail with a citrus garnish'),
   menu('salad', 'Shrimp salad', 'Shrimp salad with an egg and greens'),

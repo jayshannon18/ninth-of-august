@@ -1,4 +1,5 @@
 import { featuredServices } from './catalog';
+import { filmData } from './films';
 import { projects } from './portfolio';
 
 // Service pages help clients plan a brief. Portfolio pages remain browsable by medium.
@@ -81,13 +82,13 @@ const briefs = {
   'real-estate': {
     title: 'DFW Real Estate Videographer',
     heading: ['DFW real estate', 'videographer'],
-    description: 'Plan real estate videography across Dallas–Fort Worth. Request a quote for a listing walkthrough, model home tour or a series of videos for your community.',
+    description: 'Watch a two-minute home tour by 9th of August. Book a DFW real estate videographer for a listing, model home or neighborhood film across Dallas–Fort Worth.',
     intro: 'Show buyers how the rooms connect before they tour in person. We plan listing videos for agents and model home films for builders across Dallas–Fort Worth.',
     action: 'Plan a property film',
+    feature: 'property-tour',
     diagram: { poster: '/walkthrough.png', alt: 'Sample camera route from the entry through an open kitchen to the patio doors' },
-    chapter: 'For agents and home builders',
-    headline: 'What should the buyer notice?',
-    story: 'For a Dallas listing, we might follow the route a guest takes from the front door to the dinner table. For a builder comparing two models in Frisco, we’d film each kitchen from the same angle so buyers can spot the difference in counter space.',
+    chapter: 'Behind the film',
+    headline: 'Where does the tour end?',
     plan: 'A sample walkthrough',
     steps: [
       ['01 · Entry', 'Establish the layout', 'Open at the front door and hold the sightline through the living space. Keep the kitchen island in view so the next shot has a familiar landmark.'],
@@ -133,7 +134,8 @@ const project = id => projects.find(item => item.id === id);
 
 export const servicePages = featuredServices.map(service => {
   const brief = briefs[service.id];
-  const hero = brief.diagram || project(brief.feature);
+  const hero = project(brief.feature);
+  const video = hero.filmPath === service.path ? filmData(hero) : undefined;
   const examples = (brief.gallery || []).map(project);
-  return { ...brief, service, hero, examples, slug: service.path.split('/').pop() };
+  return { ...brief, service, hero, video, examples, slug: service.path.split('/').pop() };
 });

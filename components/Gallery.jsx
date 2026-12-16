@@ -42,7 +42,7 @@ function Viewer({ items, start, close, inquiryService }) {
   const [failed, setFailed] = useState(false);
   const ref = useRef(null);
   const item = items[index];
-  const service = inquiryService || collections[item.tags[0]].service;
+  const service = inquiryService || item.service || collections[item.tags[0]].service;
   useEffect(() => {
     const dialog = ref.current;
     dialog.showModal();

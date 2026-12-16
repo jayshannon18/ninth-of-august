@@ -19,8 +19,8 @@
 .service-visual {display:block;position:relative;overflow:hidden;border-radius:5px;background:#e5e0d6;aspect-ratio:1.15}
 .service-visual img {width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
 .visual-brand img {object-position:50% 13%}
-.visual-real-estate {aspect-ratio:1.25}
-.service-visual:not(.visual-real-estate):hover img {transform:scale(1.025)}
+.service-intro video {display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:5px;background:#181713}
+.service-visual:hover img {transform:scale(1.025)}
 .service-visual-link {
   display:inline-flex;align-items:center;gap:10px;position:absolute;
   left:clamp(14px,1.6vw,30px);bottom:clamp(14px,1.6vw,30px);
@@ -39,6 +39,9 @@
 .service-page .dark .film-link:hover {color:var(--red)}
 .service-plan h2 {margin:20px 0 clamp(28px,3.5vw,54px)}
 .service-plan ol {display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin:0;padding:0;list-style:none}
+.route-layout {display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5vw}
+.route-layout img {width:100%;height:auto;border-radius:5px}
+.route-layout ol {grid-template-columns:1fr;gap:28px}
 .service-plan li {border-top:1px solid var(--line);padding-top:22px}
 .service-plan .eyebrow {color:var(--red)}
 .service-plan h3 {font:500 clamp(30px,2.6vw,50px)/1.08 var(--serif);letter-spacing:-.035em;margin:14px 0}
@@ -61,7 +64,7 @@
   .service-intro .button {min-height:46px;font-size:13px;padding-inline:15px;gap:8px}
   .service-intro .text-link {gap:5px}
   .service-visual-link {font-size:13px;padding:10px 14px}
-  .service-plan ol {grid-template-columns:1fr;gap:28px}
+  .service-plan ol,.route-layout {grid-template-columns:1fr;gap:28px}
   .service-plan li {padding-top:18px}
   .service-plan h3 {margin:9px 0}
   .service-related {gap:12px 24px}
@@ -70,7 +73,6 @@
   .service-page .gallery .tile:first-child .poster {aspect-ratio:1.2}
 }
 @media(max-width:560px) {
-  .visual-real-estate .service-visual-link {left:9px;bottom:7px;padding:6px 9px;font-size:12px;gap:4px}
   .service-page .gallery {grid-template-columns:1fr}
   .service-page .gallery .poster {aspect-ratio:1.2}
 }

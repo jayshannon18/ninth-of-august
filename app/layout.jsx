@@ -24,7 +24,10 @@ const business = {
   sameAs: [studio.instagram, studio.facebook],
   address: { '@type': 'PostalAddress', addressLocality: 'Frisco', addressRegion: 'TX', postalCode: '75034', addressCountry: 'US' },
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Photography and film production',
-    itemListElement: services.map(({ name, description }) => ({ '@type':'Offer', itemOffered: { '@type': 'Service', name, description } })) },
+    itemListElement: services.map(({ name, description, path }) => ({
+      '@type': 'Offer', itemOffered: { '@type': 'Service', name, description,
+        ...(path && { '@id': site + path + '#service', url: site + path }) },
+    })) },
 };
 export default function RootLayout({ children }) {
   return <html lang="en">

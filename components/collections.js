@@ -21,8 +21,8 @@ export const pages = {
     link: ['/films/mm-african-kitchen-frisco', 'Watch game night in Frisco'],
   },
   'product-photography': {
-    title: 'Dallas Product Photography for Brands',
-    intro: 'From bottled drinks to styled tabletop scenes, our Frisco studio shoots product photography for online stores, menus and brand campaigns.',
+    title: 'Product Photography Portfolio – Drinks & Tabletop',
+    intro: 'Explore bottled drinks, iced coffee and a milk and cookies study. See how we use light, scale and styling to photograph food and beverage packaging.',
     heading: 'One product, several crops',
     body: [
       'A store listing needs a clear view of the label. A homepage banner may need space for a headline. A close-up of the drink in someone’s hand can show size and texture.',

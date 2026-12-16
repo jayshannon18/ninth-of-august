@@ -40,6 +40,7 @@ export default function Home() {
           <p>{s.description}</p>
           <p className="rate">{s.price ? 'Starting at ' + money(s.price) : 'Custom quote'}</p>
           <div className="actions">
+            {s.path && <Link href={s.path} className="text-link" aria-label={'Explore ' + s.name.toLowerCase()}>Explore service <Arrow/></Link>}
             {s.work && <Link href={'/work/' + s.work} className="text-link">See work <Arrow/></Link>}
             {s.id === 'monthly' ? <Link href="/monthly-content" className="text-link">Explore plans <Arrow/></Link> :
               <Link href={'/pricing?service=' + s.id} className="text-link">Get an estimate <Arrow/></Link>}

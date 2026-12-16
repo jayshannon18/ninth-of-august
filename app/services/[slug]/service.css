@@ -1,0 +1,81 @@
+.service-intro {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(28px,4vw,80px);
+  padding-block:clamp(32px,4.5vw,82px);
+}
+.service-intro .film-back {margin-bottom:clamp(24px,3vw,52px)}
+.service-intro h1 {
+  font-size:clamp(49px,5.42vw,100px);
+  line-height:.98;
+  text-wrap:balance;
+  margin-bottom:26px;
+}
+.service-intro h1 em {display:block}
+.service-intro .intro-text {max-width:31em}
+.service-intro .actions {margin-top:32px;gap:18px 24px}
+.service-price {margin-top:14px;font-size:14px}
+.service-visual {display:block;position:relative;overflow:hidden;border-radius:5px;background:#e5e0d6;aspect-ratio:1.15}
+.service-visual img {width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.visual-brand img {object-position:50% 13%}
+.visual-real-estate {aspect-ratio:1.25}
+.service-visual:not(.visual-real-estate):hover img {transform:scale(1.025)}
+.service-visual-link {
+  display:inline-flex;align-items:center;gap:10px;position:absolute;
+  left:clamp(14px,1.6vw,30px);bottom:clamp(14px,1.6vw,30px);
+  background:var(--paper);border-radius:35px;padding:12px 18px;font-size:14px;
+  font-weight:500;transition:background .2s,color .2s;
+}
+.service-visual:hover .service-visual-link {background:var(--red);color:white}
+.service-intro figcaption {margin-top:11px;font-size:13px;color:var(--copy)}
+.service-page :is(.lead,.service-plan,.service-questions,.closing) h2 {font-size:clamp(44px,4.65vw,84px);text-wrap:balance}
+.service-page .gallery .tile {color:var(--paper)}
+.service-page .poster-photo11 img {object-position:50% 10%}
+.service-page .poster-photo1 img {object-position:50% 20%}
+.service-page .poster-photo10 img {object-position:50% 28%}
+.service-page .gallery {margin-top:clamp(32px,4vw,70px)}
+.service-page .viewer {--copy:#57554f;--red:#bf3729}
+.service-page .dark .film-link:hover {color:var(--red)}
+.service-plan h2 {margin:20px 0 clamp(28px,3.5vw,54px)}
+.service-plan ol {display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin:0;padding:0;list-style:none}
+.service-plan li {border-top:1px solid var(--line);padding-top:22px}
+.service-plan .eyebrow {color:var(--red)}
+.service-plan h3 {font:500 clamp(30px,2.6vw,50px)/1.08 var(--serif);letter-spacing:-.035em;margin:14px 0}
+.service-questions {padding-bottom:var(--band);align-items:start}
+.service-questions summary {font-size:clamp(24px,2.05vw,38px);gap:24px;line-height:1.1}
+.service-questions p {margin-bottom:24px}
+.service-page .closing {padding-bottom:32px}
+.service-related {display:flex;align-items:center;flex-wrap:wrap;gap:18px 30px;padding-bottom:var(--band)}
+@media(max-width:900px) {
+  .service-intro .actions {margin-top:24px;gap:14px}
+  .service-intro .text-link {gap:5px}
+  .service-intro .button {padding:14px 15px;gap:8px}
+  .service-intro h1 {font-size:5.75vw}
+}
+@media(max-width:760px) {
+  .service-intro {grid-template-columns:minmax(0,1fr);padding-block:27px 38px}
+  .service-intro .film-back {margin-bottom:17px}
+  .service-intro h1 {font-size:clamp(37px,10.5vw,75px);margin-bottom:18px}
+  .service-intro .actions {gap:15px 17px}
+  .service-intro .button {min-height:46px;font-size:13px;padding-inline:15px;gap:8px}
+  .service-intro .text-link {gap:5px}
+  .service-visual-link {font-size:13px;padding:10px 14px}
+  .service-plan ol {grid-template-columns:1fr;gap:28px}
+  .service-plan li {padding-top:18px}
+  .service-plan h3 {margin:9px 0}
+  .service-related {gap:12px 24px}
+  .service-related .eyebrow {width:100%}
+  .service-page .gallery .tile:first-child {grid-column:1/-1}
+  .service-page .gallery .tile:first-child .poster {aspect-ratio:1.2}
+}
+@media(max-width:560px) {
+  .visual-real-estate .service-visual-link {left:9px;bottom:7px;padding:6px 9px;font-size:12px;gap:4px}
+  .service-page .gallery {grid-template-columns:1fr}
+  .service-page .gallery .poster {aspect-ratio:1.2}
+}
+@media(max-width:380px) {
+  .service-intro .actions {gap:12px}
+  .service-intro .button {padding-inline:13px;gap:6px}
+  .service-intro .text-link .arrow {display:none}
+}

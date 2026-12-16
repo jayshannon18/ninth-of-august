@@ -7,10 +7,12 @@ export const studio = {
 };
 
 export const services = [
+  { id: 'commercial', name: 'Commercial video production', path: '/services/dallas-commercial-videographer', media: 'Videography', description: 'A commercial for a launch, a new service or a paid campaign. We plan the opening, direct the shoot and edit for your placements.' },
   { id: 'film', name: 'Product videography', description: 'A product film built around one detail, from the crack of a can to the texture of a new fragrance. We plan the shots, style the set and cut versions for your channels.', work: 'product-films', media: 'Videography' },
-  { id: 'restaurant', name: 'Restaurant & beverage', description: 'Menu photography, drink close-ups and short films shot in your kitchen or dining room. We plan around prep and service.', work: 'food-beverage' },
-  { id: 'brand', name: 'Brand campaigns', price: 2400, description: 'One visual direction for your launch, with a campaign film, photography and shorter edits for social and paid placements.' },
-  { id: 'product', name: 'Product photography', price: 800, description: 'Clean catalog images, styled tabletop scenes and close-ups for product pages, retail and print.', work: 'product-photography', media: 'Photography' },
+  { id: 'restaurant', name: 'Restaurant & beverage', path: '/services/frisco-restaurant-videographer', description: 'Menu photography, drink close-ups and short films shot in your kitchen or dining room. We plan around prep and service.', work: 'food-beverage' },
+  { id: 'brand', name: 'Brand campaigns', path: '/services/dallas-brand-content-creation', price: 2400, description: 'One visual direction for your launch, with a campaign film, photography and shorter edits for social and paid placements.' },
+  { id: 'product', name: 'Product photography', path: '/services/dallas-product-photography', price: 800, description: 'Clean catalog images, styled tabletop scenes and close-ups for product pages, retail and print.', work: 'product-photography', media: 'Photography' },
+  { id: 'real-estate', name: 'Real estate videography', path: '/services/dfw-real-estate-videographer', media: 'Videography', description: 'Walkthrough films for agents, model home tours for builders and vertical videos that highlight a floor plan or finish.' },
   { id: 'monthly', name: 'Monthly content', description: 'Plan shoots around your release calendar. Build a fresh library of photos and edits each month, with a scope that fits your team.' },
   { id: 'lifestyle', name: 'Lifestyle content', description: 'On-location photography and video of people using your product in everyday life.', work: 'lifestyle' },
   { id: 'portrait', name: 'Portrait sessions', price: 600, description: 'Studio portraits, creative headshots and personal branding sessions, with direction throughout the shoot.', work: 'portraits', media: 'Photography' },
@@ -32,5 +34,6 @@ export const usages = ['Website & organic social', 'Paid social & digital ads', 
 export const terms = ['3 months', '6 months', '1 year', 'Longer than 1 year', 'Perpetual', 'Personal / unsure'];
 export const money = value => '$' + value.toLocaleString('en-US');
 export const findService = id => services.find(s => s.id === id);
+export const featuredServices = services.filter(service => service.path);
 export const bookLink = id => '/book?service=' + id;
 export const shipLink = bookLink('film') + '&ship=yes';

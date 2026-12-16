@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { studio, shipLink } from './catalog';
+import { studio, shipLink, featuredServices } from './catalog';
 
 export function Arrow({ direction = 'up-right' }) {
   return <svg aria-hidden="true" className={'arrow ' + direction} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>;
@@ -23,12 +23,14 @@ export function Footer() {
   return <footer>
     <div className="wrap footer-grid">
       <div><Brand/><p>Commercial film & photography<br/>Frisco, Texas · Dallas–Fort Worth</p></div>
-      <div><h3 className="eyebrow">Portfolio</h3>
-        <Link href="/work/product-films">Product films</Link>
-        <Link href="/work/food-beverage">Food & beverage</Link>
-        <Link href="/work">All work</Link>
+      <div><h3 className="eyebrow">Services</h3>
+        {featuredServices.map(service =>
+          <Link key={service.id} href={service.path}>{service.name}</Link>)}
       </div>
       <div><h3 className="eyebrow">Production</h3>
+        <Link href="/work">Full portfolio</Link>
+        <Link href="/work/product-films">Product films</Link>
+        <Link href="/work/food-beverage">Food & beverage</Link>
         <Link href="/monthly-content">Monthly content</Link>
         <Link href={shipLink}>Ship your product</Link>
         <Link href="/pricing">Get an estimate</Link>

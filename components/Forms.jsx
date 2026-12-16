@@ -46,6 +46,14 @@ async function post(path, details) {
   return json;
 }
 
+const briefHints = {
+  commercial: 'What are you promoting, where will the ad run and when does it launch?',
+  product: 'How many products, variations and photos do you need? Include your store link and deadline.',
+  restaurant: 'Which dishes or event should we film? Include the location and your best prep or service window.',
+  'real-estate': 'Which city, how many homes and what square footage? Include staging and listing dates if known.',
+  brand: 'What are you launching, who will be on camera and which channels need content?',
+};
+
 export function Booking({ initial = {}, estimate = '' }) {
   const [data, setData] = useState(initial);
   const [state, setState] = useState('ready');
@@ -82,7 +90,7 @@ export function Booking({ initial = {}, estimate = '' }) {
   return <Shell title={<>Book a <em>production.</em></>}
     text={canShip && data.ship ? 'Tell us about your product, timing and return needs. We’ll confirm the shot list and shipping details before you send anything.' :
       'Tell us what you’re making and when you need it. We’ll follow up with availability, scope and next steps. This inquiry doesn’t reserve a date.'}
-    aside={!estimate && <Link className="text-link" href="/pricing">Get a preliminary estimate <Arrow/></Link>}>
+    aside={!estimate && <Link className="text-link" href={service ? '/pricing?service=' + service.id : '/pricing'}>Get a preliminary estimate <Arrow/></Link>}>
     {state === 'sent' ? <div role="status"><h2 tabIndex="-1" ref={heading}>Inquiry <em>received.</em></h2>
       <p>Thanks for reaching out. We’ll follow up by email about your project.</p>
       <Link href="/work" className="text-link">Back to the portfolio <Arrow/></Link></div> :
@@ -95,7 +103,7 @@ export function Booking({ initial = {}, estimate = '' }) {
       {canShip && <label className="full check"><input type="checkbox" name="shipping" checked={!!data.ship} onChange={e => update({ship:e.target.checked})}/>I’d like to ship my product to your studio</label>}
       {estimate && <p className="full summary">Your estimate of {estimate} includes {initial.duration} of coverage in {initial.location}. We’ll include it with your inquiry.</p>}
       <Scope data={data} update={update}/>
-      <label className="full">Project details<textarea name="message" required rows="4" maxLength={3500} placeholder="What’s the idea, location and deadline?"/></label>
+      <label className="full">Project details<textarea name="message" required rows="4" maxLength={3500} placeholder={briefHints[data.service] || 'What’s the idea, location and deadline?'}/></label>
       {state === 'error' && <p className="full error" role="alert">We couldn’t send your inquiry. Try again or email <a href={'mailto:' + studio.email}>{studio.email}</a> directly.</p>}
       <div className="full"><button className="button" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send inquiry'} <Arrow/></button></div>
     </form>}
@@ -140,7 +148,7 @@ export function Estimate({ service }) {
   if (status === 'booking') return <Booking initial={data} estimate={total}/>;
   return <Shell title={<>Plan your <em>budget.</em></>}
     text="Get a preliminary production estimate including travel from Frisco. Licensing, talent, props and locations are quoted separately."
-    aside={<Link className="text-link" href="/book">Talk to the studio <Arrow/></Link>}>
+    aside={<Link className="text-link" href={active ? bookLink(active.id) : '/book'}>Talk to the studio <Arrow/></Link>}>
     <div className="progress" role="status" ref={title} tabIndex="-1">{step < 3 ? 'Step ' + (step+1) + ' of 3 · ' + steps[step] : 'Preliminary estimate'}</div>
     {step === 3 ? <div className="result">
       <h2>{total}</h2>

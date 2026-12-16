@@ -37,12 +37,12 @@ export function MusicVideos({ items }) {
   </div>;
 }
 
-function Viewer({ items, start, close }) {
+function Viewer({ items, start, close, inquiryService }) {
   const [index, setIndex] = useState(start);
   const [failed, setFailed] = useState(false);
   const ref = useRef(null);
   const item = items[index];
-  const service = collections[item.tags[0]].service;
+  const service = inquiryService || collections[item.tags[0]].service;
   useEffect(() => {
     const dialog = ref.current;
     dialog.showModal();
@@ -125,7 +125,7 @@ export function Hero() {
   </section>;
 }
 
-export function Gallery({ items, compact = false }) {
+export function Gallery({ items, compact = false, inquiryService }) {
   const [index, setIndex] = useState(null);
   return <>
     <div className={'gallery' + (compact ? ' gallery-small' : '')}>
@@ -151,6 +151,6 @@ export function Gallery({ items, compact = false }) {
         </div>;
       })}
     </div>
-    {index !== null && <Viewer items={items} start={index} close={() => setIndex(null)}/>}
+    {index !== null && <Viewer items={items} inquiryService={inquiryService} start={index} close={() => setIndex(null)}/>}
   </>;
 }

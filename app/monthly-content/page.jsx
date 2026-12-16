@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { plans, bookLink } from '../../components/catalog';
+import { plans, bookLink, findService } from '../../components/catalog';
 import { Arrow, Picture, CallToAction } from '../../components/Studio';
 import { pageMeta } from '../../components/search';
 
@@ -23,7 +23,8 @@ export default function Page() {
       <div className="gallery-links">
         <Link href="/work/food-beverage" className="text-link">Restaurant portfolio <Arrow/></Link>
         <Link href="/work/product-films" className="text-link">Product films <Arrow/></Link>
-        <Link href="/work/lifestyle" className="text-link">Lifestyle campaigns <Arrow/></Link>
+        <Link href={findService('brand').path} className="text-link">Brand campaigns <Arrow/></Link>
+        <Link href={findService('real-estate').path} className="text-link">Model home tours <Arrow/></Link>
       </div>
     </section>
     <div className="dark"><section className="wrap band split lead">

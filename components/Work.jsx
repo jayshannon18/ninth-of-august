@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Gallery, MusicVideos } from './Gallery';
 import { Arrow, CallToAction } from './Studio';
 import { collections, projects, diningHighlights } from './portfolio';
-import { bookLink } from './catalog';
+import { bookLink, findService } from './catalog';
 import { pages } from './collections';
 import { absolute, site, localAreas } from './search';
 import JsonLd from './JsonLd';
@@ -10,6 +10,9 @@ import JsonLd from './JsonLd';
 export default function Work({ category }) {
   const data = collections[category];
   const page = pages[category];
+  const service = findService({
+    'product-films': 'commercial', 'lifestyle': 'brand',
+  }[category] || data?.service);
   const matches = category ? projects.filter(item => item.tags.includes(category)) : projects;
   const items = category === 'food-beverage'
     ? [...diningHighlights, ...matches.filter(item => !diningHighlights.includes(item))]
@@ -35,6 +38,7 @@ export default function Work({ category }) {
         <div>
           {page.body.map(line => <p key={line}>{line}</p>)}
           <div className="actions">
+            {service?.path && <Link className="text-link" href={service.path}>{service.name} <Arrow/></Link>}
             <Link className="text-link" href={page.link[0]}>{page.link[1]} <Arrow/></Link>
             <Link className="text-link" href={'/pricing?service=' + data.service}>Estimate your shoot <Arrow/></Link>
           </div>

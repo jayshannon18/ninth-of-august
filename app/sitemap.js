@@ -1,4 +1,5 @@
 import { collections, projects } from '../components/portfolio';
+import { servicePages } from '../components/servicePages';
 import { films } from '../components/films';
 import { absolute } from '../components/search';
 
@@ -9,6 +10,10 @@ export default function sitemap() {
   const pages = ['/', '/work', '/monthly-content', '/book', '/pricing'];
   return [
     ...pages.map(path => ({ url: absolute(path) })),
+    ...servicePages.map(({ service, hero, examples }) => ({
+      url: absolute(service.path),
+      images: [hero, ...examples].map(project => absolute(project.poster)),
+    })),
     ...Object.keys(collections).map(id => ({
       url: absolute('/work/' + id),
       images: projects.filter(item => item.tags.includes(id) && item.poster.startsWith('/'))

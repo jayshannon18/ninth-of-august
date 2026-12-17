@@ -222,7 +222,7 @@ input[type=checkbox] {width:18px;height:18px;min-height:auto;accent-color:var(--
   .form-layout {gap:4vw;grid-template-columns:.75fr 1.25fr}
   .form-area {padding:24px}
 }
-@media(max-width:900px) {
+@media(max-width:1024px) {
   html {scroll-padding-top:70px}
   .head-row {height:70px;gap:14px}
   .menu-toggle {display:grid;align-content:center;justify-content:center;width:42px;height:42px;gap:6px;order:3;margin-right:-8px}
@@ -233,6 +233,8 @@ input[type=checkbox] {width:18px;height:18px;min-height:auto;accent-color:var(--
   .head-row nav.open {display:grid;position:absolute;left:0;right:0;top:100%;background:var(--paper);padding:20px var(--gutter) 32px;border-block:1px solid var(--line);gap:6px;box-shadow:0 15px 24px #1111;max-height:calc(100dvh - 70px);overflow:auto}
   .head-row nav a {font:500 28px var(--serif);display:flex;width:fit-content;align-items:center;gap:10px}
   .head-book {margin-left:auto}
+}
+@media(max-width:900px) {
   .intro p {max-width:94%;font-size:15px}
   .intro .actions {gap:14px}
   .film-title .flavor {display:block;margin-top:2px;font-size:12px}

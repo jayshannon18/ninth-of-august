@@ -13,7 +13,7 @@ const videoEntry = film => ({
 });
 
 export default function sitemap() {
-  const pages = ['/', '/work', '/monthly-content', '/book', '/pricing'];
+  const pages = ['/', '/work', '/monthly-content', '/about', '/book', '/pricing'];
   return [
     ...pages.map(path => ({ url: absolute(path) })),
     ...servicePages.map(({ service, hero, examples, diagram, video }) => ({

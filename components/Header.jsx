@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Arrow, Brand } from './Studio';
 import { featuredServices, bookLink } from './catalog';
 
-const links = [['Work','/work'],['Services','/#services'],['Monthly Content','/monthly-content'],['Pricing','/pricing']];
+const links = [['Work','/work'],['Services','/#services'],['Monthly Content','/monthly-content'],['About the Director','/about'],['Pricing','/pricing']];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
